@@ -55,12 +55,12 @@ export function PairScreen({ server, onPaired }: { server: string; onPaired: () 
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
   return (
     <div className="h-full flex items-center justify-center gap-32 px-24 fade-in">
-      <div className="max-w-[40rem]">
+      <div className="max-w-[48rem]">
         <Monkey className="size-24" />
-        <h1 className="mt-10 font-display text-[3.4rem] font-bold leading-[1.05] tracking-[-0.02em]">
+        <h1 className="mt-10 font-display text-[3.7rem] font-bold leading-[1.05] tracking-[-0.02em]">
           Connect to {server || 'Movie Monkey'}
         </h1>
-        <p className="mt-6 text-[1.5rem] leading-relaxed text-ink-2">
+        <p className="mt-6 text-[1.8rem] leading-relaxed text-ink-2">
           On your computer, open Movie Monkey, go to <b className="text-ink">Settings › Watch on TV</b> and choose{' '}
           <b className="text-ink">Pair a TV</b>. Then enter the 4-digit code here.
         </p>
@@ -68,14 +68,14 @@ export function PairScreen({ server, onPaired }: { server: string; onPaired: () 
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="w-20 h-24 rounded-2xl bg-card flex items-center justify-center font-display text-[3rem] font-semibold"
+              className="w-20 h-24 rounded-2xl bg-card flex items-center justify-center font-display text-[3.3rem] font-semibold"
             >
               {code[i] ?? ''}
             </div>
           ))}
           {busy && <Spinner className="ml-6 self-center" />}
         </div>
-        <p className="mt-6 h-8 text-[1.3rem] text-[#ff8a80]">{error}</p>
+        <p className="mt-6 h-8 text-[1.55rem] text-[#ff8a80]">{error}</p>
       </div>
       <div className="grid grid-cols-3 gap-4">
         {keys.map((k, i) =>
@@ -85,7 +85,7 @@ export function PairScreen({ server, onPaired }: { server: string; onPaired: () 
               data-nav
               data-nav-default={k === '1' ? '' : undefined}
               onClick={() => press(k)}
-              className="size-24 rounded-2xl bg-card text-[2.2rem] font-semibold transition-[transform,background-color,color] duration-150 focus:bg-white focus:text-black focus:scale-110"
+              className="size-24 rounded-2xl bg-card text-[2.4rem] font-semibold transition-[transform,background-color,color] duration-150 focus:bg-white focus:text-black focus:scale-110"
             >
               {k === '⌫' ? <Delete className="size-10 mx-auto" aria-label="Delete" /> : k}
             </button>

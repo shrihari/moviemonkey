@@ -62,7 +62,7 @@ export function HomeScreen({
               onClick={() => setTab(t.id)}
               onFocus={() => setTab(t.id)}
               className={clsx(
-                'h-12 px-6 rounded-full text-[1.3rem] font-semibold transition-[background-color,color] duration-200',
+                'h-14 px-7 rounded-full text-[1.55rem] font-semibold transition-[background-color,color] duration-200',
                 tab === t.id ? 'text-ink bg-white/14' : 'text-ink-2',
                 'focus:bg-white focus:text-black',
               )}
@@ -75,7 +75,7 @@ export function HomeScreen({
           data-nav
           data-nav-id="about"
           onClick={onAbout}
-          className="ml-auto flex items-center gap-3 h-12 px-6 rounded-full text-[1.15rem] text-ink-3 transition-[background-color,color] duration-200 focus:bg-white focus:text-black"
+          className="ml-auto flex items-center gap-3 h-14 px-7 rounded-full text-[1.4rem] text-ink-3 transition-[background-color,color] duration-200 focus:bg-white focus:text-black"
         >
           <Info className="size-5" />
           <span>{server}</span>
@@ -119,8 +119,8 @@ function HomeRows({
   if (!hero) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center px-24">
-        <h1 className="font-display text-[3rem] font-bold">Nothing here yet</h1>
-        <p className="mt-4 text-[1.5rem] text-ink-2 max-w-[44rem]">
+        <h1 className="font-display text-[3.3rem] font-bold">Nothing here yet</h1>
+        <p className="mt-4 text-[1.8rem] text-ink-2 max-w-[44rem]">
           Add a folder of movies or shows in Movie Monkey on your computer, and they'll show up here.
         </p>
       </div>
@@ -217,9 +217,9 @@ function Hero({
             draggable={false}
           />
         ) : (
-          <h1 className="font-display text-[4.4rem] font-bold leading-[1.02] tracking-[-0.02em]">{t.name}</h1>
+          <h1 className="font-display text-[4.8rem] font-bold leading-[1.02] tracking-[-0.02em]">{t.name}</h1>
         )}
-        <div className="mt-6 flex items-center gap-3 text-[1.3rem] font-medium text-ink-2">
+        <div className="mt-6 flex items-center gap-3 text-[1.55rem] font-medium text-ink-2">
           {meta.map((m, i) => (
             <span key={i} className="flex items-center gap-3">
               {i > 0 && <span className="text-ink-3">·</span>}
@@ -227,7 +227,7 @@ function Hero({
             </span>
           ))}
         </div>
-        {t.overview && <p className="mt-5 text-[1.35rem] leading-[1.5] text-ink-2 line-clamp-3">{t.overview}</p>}
+        {t.overview && <p className="mt-5 text-[1.6rem] leading-[1.5] text-ink-2 line-clamp-3">{t.overview}</p>}
         <div className="mt-8 flex gap-4">
           <Button
             primary
@@ -251,15 +251,15 @@ function Grid({ titles, onOpen, tab }: { titles: TitleSummary[]; onOpen: (t: Tit
   const sorted = useMemo(() => [...titles].sort((a, b) => b.addedAt - a.addedAt), [titles]);
   return (
     <div className="pt-[9rem] px-24 pb-24">
-      <h1 className="font-display text-[2.6rem] font-bold">{tab === 'movies' ? 'Movies' : 'TV Shows'}</h1>
+      <h1 className="font-display text-[2.85rem] font-bold">{tab === 'movies' ? 'Movies' : 'TV Shows'}</h1>
       {sorted.length === 0 ? (
-        <p className="mt-6 text-[1.5rem] text-ink-2">None yet.</p>
+        <p className="mt-6 text-[1.8rem] text-ink-2">None yet.</p>
       ) : (
         <div className="mt-8 grid grid-cols-7 gap-x-6 gap-y-8">
           {sorted.map((t) => (
             <div key={t.id} data-nav-row="">
               <PosterCard fluid t={t} navId={`grid-${t.id}`} onOpen={() => onOpen(t)} />
-              <div className="mt-3 text-[1.1rem] font-medium text-ink-2 truncate">{t.name}</div>
+              <div className="mt-3 text-[1.3rem] font-medium text-ink-2 truncate">{t.name}</div>
             </div>
           ))}
         </div>

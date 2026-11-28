@@ -31,8 +31,8 @@ export function Button({
       data-nav-default={autoDefault ? '' : undefined}
       onClick={onClick}
       className={clsx(
-        'flex shrink-0 items-center gap-3 h-14 rounded-full whitespace-nowrap font-semibold text-[1.35rem] transition-[transform,background-color,color] duration-200',
-        children ? 'px-8' : 'w-14 justify-center',
+        'flex shrink-0 items-center gap-3 h-16 rounded-full whitespace-nowrap font-semibold text-[1.6rem] transition-[transform,background-color,color] duration-200',
+        children ? 'px-9' : 'w-16 justify-center',
         primary ? 'bg-white/90 text-black' : 'bg-white/12 text-ink',
         'focus:bg-white focus:text-black focus:scale-[1.06]',
         className,
@@ -68,7 +68,7 @@ function Placeholder({ t }: { t: TitleSummary }) {
       className="absolute inset-0 flex items-end p-4"
       style={{ background: `linear-gradient(160deg, hsl(${h} 30% 24%), hsl(${(h + 40) % 360} 25% 12%))` }}
     >
-      <span className="font-display text-[1.3rem] font-semibold leading-tight text-white/85">{t.name}</span>
+      <span className="font-display text-[1.55rem] font-semibold leading-tight text-white/85">{t.name}</span>
     </div>
   );
 }
@@ -142,9 +142,9 @@ export function BackdropCard({
             draggable={false}
           />
         ) : (
-          <div className="font-display text-[1.6rem] font-semibold leading-tight text-white">{t.name}</div>
+          <div className="font-display text-[1.9rem] font-semibold leading-tight text-white">{t.name}</div>
         )}
-        {caption && <div className="mt-2 text-[1.05rem] font-medium text-white/75">{caption}</div>}
+        {caption && <div className="mt-2 text-[1.25rem] font-medium text-white/75">{caption}</div>}
       </div>
       <span className="pointer-events-none absolute inset-0 rounded-xl ring-inset group-focus:ring-[0.25rem] group-focus:ring-white" />
     </button>
@@ -155,7 +155,7 @@ export function BackdropCard({
 export function Row({ title, children, first }: { title: string; children: ReactNode; first?: boolean }) {
   return (
     <section data-nav-row={first ? 'top' : ''} className="mt-10 first:mt-0">
-      <h2 className="px-24 mb-4 font-display text-[1.7rem] font-semibold text-ink">{title}</h2>
+      <h2 className="px-24 mb-4 font-display text-[2rem] font-semibold text-ink">{title}</h2>
       <div
         data-nav-group
         data-scroll-x

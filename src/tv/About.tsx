@@ -14,8 +14,8 @@ export function AboutScreen({ server, onBack }: { server: string; onBack: () => 
         <div className="flex items-center gap-6">
           <Monkey className="size-20" />
           <div>
-            <h1 className="font-display text-[3rem] font-bold leading-tight">Movie Monkey</h1>
-            <p className="text-[1.3rem] text-ink-2">
+            <h1 className="font-display text-[3.3rem] font-bold leading-tight">Movie Monkey</h1>
+            <p className="text-[1.55rem] text-ink-2">
               {DEMO
                 ? 'Sample films: get Movie Monkey for your computer at getmoviemonkey.com'
                 : `Connected to ${server}`}
@@ -67,7 +67,7 @@ export function AboutScreen({ server, onBack }: { server: string; onBack: () => 
           data-nav
           data-nav-default
           onClick={onBack}
-          className="mt-12 h-14 px-8 rounded-full bg-white/12 text-[1.35rem] font-semibold focus:bg-white focus:text-black"
+          className="mt-12 h-16 px-9 rounded-full bg-white/12 text-[1.6rem] font-semibold focus:bg-white focus:text-black"
         >
           Back
         </button>
@@ -79,8 +79,8 @@ export function AboutScreen({ server, onBack }: { server: string; onBack: () => 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="text-[1.6rem] font-semibold">{title}</h2>
-      <div className="mt-4 flex flex-col gap-3 text-[1.3rem] leading-[1.55] text-ink-2">{children}</div>
+      <h2 className="text-[1.9rem] font-semibold">{title}</h2>
+      <div className="mt-4 flex flex-col gap-3 text-[1.55rem] leading-[1.55] text-ink-2">{children}</div>
     </section>
   );
 }

@@ -167,19 +167,19 @@ export function TvApp() {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center px-40">
         <Monkey className="size-24" />
-        <h1 className="mt-10 font-display text-[3rem] font-bold">Can't reach your computer</h1>
-        <p className="mt-5 max-w-[50rem] text-[1.5rem] leading-relaxed text-ink-2">
+        <h1 className="mt-10 font-display text-[3.3rem] font-bold">Can't reach your computer</h1>
+        <p className="mt-5 max-w-[50rem] text-[1.8rem] leading-relaxed text-ink-2">
           Make sure Movie Monkey is open on your computer, <b className="text-ink">Watch on TV</b> is switched on in
           Settings, and both are on the same Wi-Fi.
-          {base && <span className="block mt-3 text-ink-3 text-[1.2rem]">Looking for it at {base}</span>}
+          {base && <span className="block mt-3 text-ink-3 text-[1.45rem]">Looking for it at {base}</span>}
         </p>
-        {message && <p className="mt-3 text-[1.2rem] text-ink-3">{message}</p>}
+        {message && <p className="mt-3 text-[1.45rem] text-ink-3">{message}</p>}
         <button
           data-nav
           data-nav-default
           autoFocus
           onClick={() => void connect()}
-          className="mt-10 h-14 px-10 rounded-full bg-white/12 text-[1.35rem] font-semibold focus:bg-white focus:text-black"
+          className="mt-10 h-16 px-11 rounded-full bg-white/12 text-[1.6rem] font-semibold focus:bg-white focus:text-black"
         >
           Try again
         </button>

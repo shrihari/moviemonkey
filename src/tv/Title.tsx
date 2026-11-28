@@ -141,9 +141,9 @@ export function TitleScreen({
             draggable={false}
           />
         ) : (
-          <h1 className="font-display text-[4rem] font-bold leading-[1.02] tracking-[-0.02em]">{s.name}</h1>
+          <h1 className="font-display text-[4.4rem] font-bold leading-[1.02] tracking-[-0.02em]">{s.name}</h1>
         )}
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-[1.3rem] font-medium text-ink-2">
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-[1.55rem] font-medium text-ink-2">
           {meta.map((m, i) => (
             <span key={i} className="flex items-center gap-3">
               {i > 0 && <span className="text-ink-3">·</span>}
@@ -151,15 +151,15 @@ export function TitleScreen({
             </span>
           ))}
         </div>
-        {s.genres.length > 0 && <div className="mt-2 text-[1.2rem] text-ink-3">{s.genres.join(' · ')}</div>}
-        {s.overview && <p className="mt-5 text-[1.35rem] leading-[1.55] text-ink-2 line-clamp-4">{s.overview}</p>}
+        {s.genres.length > 0 && <div className="mt-2 text-[1.45rem] text-ink-3">{s.genres.join(' · ')}</div>}
+        {s.overview && <p className="mt-5 text-[1.6rem] leading-[1.55] text-ink-2 line-clamp-4">{s.overview}</p>}
         {s.cast.length > 0 && (
-          <p className="mt-4 text-[1.15rem] text-ink-3 line-clamp-1">Starring {s.cast.slice(0, 4).join(', ')}</p>
+          <p className="mt-4 text-[1.4rem] text-ink-3 line-clamp-1">Starring {s.cast.slice(0, 4).join(', ')}</p>
         )}
 
         <div className="mt-9 flex items-center gap-4 min-h-14">
           {!title && !error && <Spinner />}
-          {error && <p className="text-[1.3rem] text-[#ff8a80]">{error}</p>}
+          {error && <p className="text-[1.55rem] text-[#ff8a80]">{error}</p>}
           {title && req && (
             <>
               <Button
@@ -185,7 +185,7 @@ export function TitleScreen({
             </>
           )}
           {title && !req && (
-            <p className="text-[1.3rem] text-ink-2">The files for this aren't available. Is the drive connected?</p>
+            <p className="text-[1.55rem] text-ink-2">The files for this aren't available. Is the drive connected?</p>
           )}
           {title && (
             <>
@@ -206,7 +206,7 @@ export function TitleScreen({
             </>
           )}
         </div>
-        {resumeAt > 0 && <div className="mt-4 text-[1.15rem] text-ink-3">{clock(resumeAt)} in</div>}
+        {resumeAt > 0 && <div className="mt-4 text-[1.4rem] text-ink-3">{clock(resumeAt)} in</div>}
       </div>
 
       {title && title.seasons.length > 0 && (
@@ -221,7 +221,7 @@ export function TitleScreen({
                   onClick={() => setSeason(x.number)}
                   onFocus={() => setSeason(x.number)}
                   className={clsx(
-                    'h-12 px-6 rounded-full text-[1.25rem] font-semibold transition-[background-color,color] duration-200',
+                    'h-14 px-7 rounded-full text-[1.5rem] font-semibold transition-[background-color,color] duration-200',
                     season === x.number ? 'bg-white/14 text-ink' : 'text-ink-2',
                     'focus:bg-white focus:text-black',
                   )}
@@ -291,10 +291,10 @@ function EpisodeCard({ e, onPlay }: { e: TvEpisode; onPlay: () => void }) {
         )}
         <span className="pointer-events-none absolute inset-0 rounded-xl ring-inset group-focus:ring-[0.25rem] group-focus:ring-white" />
       </div>
-      <div className="mt-3 text-[1.15rem] font-semibold text-ink truncate">
+      <div className="mt-3 text-[1.4rem] font-semibold text-ink truncate">
         {e.episode}. {e.name}
       </div>
-      <div className="mt-1 text-[1.05rem] text-ink-3 line-clamp-2 h-[2.8em]">
+      <div className="mt-1 text-[1.25rem] text-ink-3 line-clamp-2 h-[2.8em]">
         {has ? (e.overview ?? '') : 'Not in your library'}
       </div>
     </button>

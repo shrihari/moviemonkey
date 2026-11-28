@@ -442,7 +442,7 @@ export function PlayerScreen({
       {cueText && (
         <div className="absolute inset-x-0 bottom-[9%] flex justify-center px-24 pointer-events-none">
           <div
-            className="text-center text-[2.4rem] font-semibold leading-[1.25] text-white whitespace-pre-line"
+            className="text-center text-[2.6rem] font-semibold leading-[1.25] text-white whitespace-pre-line"
             style={{ textShadow: '0 0 0.2rem #000, 0 0 0.4rem #000, 0.1rem 0.1rem 0.2rem #000' }}
           >
             {cueText}
@@ -461,13 +461,13 @@ export function PlayerScreen({
           data-nav-scope
           className="absolute inset-0 flex flex-col items-center justify-center text-center px-40 bg-black/80"
         >
-          <h2 className="font-display text-[2.6rem] font-bold">Can't play this here</h2>
-          <p className="mt-4 max-w-[52rem] text-[1.4rem] leading-relaxed text-ink-2">{error}</p>
+          <h2 className="font-display text-[2.85rem] font-bold">Can't play this here</h2>
+          <p className="mt-4 max-w-[52rem] text-[1.7rem] leading-relaxed text-ink-2">{error}</p>
           <button
             data-nav
             data-nav-default
             onClick={onExit}
-            className="mt-10 h-14 px-10 rounded-full bg-white/12 text-[1.35rem] font-semibold focus:bg-white focus:text-black"
+            className="mt-10 h-16 px-11 rounded-full bg-white/12 text-[1.6rem] font-semibold focus:bg-white focus:text-black"
           >
             Back
           </button>
@@ -483,8 +483,8 @@ export function PlayerScreen({
         <div className="absolute inset-x-0 top-0 h-[14rem] bg-gradient-to-b from-black/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[22rem] bg-gradient-to-t from-black/85 to-transparent" />
         <div className="absolute top-12 left-24 right-24">
-          <div className="font-display text-[2rem] font-bold">{req.title.summary.name}</div>
-          {req.label && <div className="mt-1 text-[1.3rem] text-ink-2">{req.label}</div>}
+          <div className="font-display text-[2.2rem] font-bold">{req.title.summary.name}</div>
+          {req.label && <div className="mt-1 text-[1.55rem] text-ink-2">{req.label}</div>}
         </div>
         {controls && !error && (
           <div className="absolute left-24 right-24 bottom-14">
@@ -504,7 +504,7 @@ export function PlayerScreen({
                 />
               </div>
             </button>
-            <div className="mt-4 flex items-center text-[1.2rem] font-medium tabular-nums text-ink-2">
+            <div className="mt-4 flex items-center text-[1.45rem] font-medium tabular-nums text-ink-2">
               <span>{fmtTime(now)}</span>
               {p?.note && <span className="ml-6 text-ink-3">{p.note}</span>}
               <span className="ml-auto">-{fmtTime(Math.max(0, duration - now))}</span>
@@ -604,7 +604,7 @@ function CtlButton({
       )}
     >
       {children}
-      <span className="pointer-events-none absolute top-full mt-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-black/80 px-3 py-1.5 text-[1rem] font-medium text-white opacity-0 group-focus:opacity-100 transition-opacity">
+      <span className="pointer-events-none absolute top-full mt-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-black/80 px-3 py-1.5 text-[1.2rem] font-medium text-white opacity-0 group-focus:opacity-100 transition-opacity">
         {label}
       </span>
     </button>
@@ -633,14 +633,14 @@ function Menu({
         data-nav-scope
         className="absolute right-0 inset-y-0 w-[34rem] bg-[#161514] px-10 pt-16 overflow-y-auto no-scrollbar fade-in"
       >
-        <h3 className="font-display text-[1.9rem] font-bold mb-6">{title}</h3>
+        <h3 className="font-display text-[2.1rem] font-bold mb-6">{title}</h3>
         {options.map((o) => (
           <button
             key={o.key}
             data-nav
             data-selected={o.selected ? '' : undefined}
             onClick={() => onPick(o.key)}
-            className="w-full flex items-center gap-4 h-16 px-6 rounded-xl text-left text-[1.35rem] font-medium text-ink-2 focus:bg-white focus:text-black"
+            className="w-full flex items-center gap-4 h-[4.5rem] px-7 rounded-xl text-left text-[1.6rem] font-medium text-ink-2 focus:bg-white focus:text-black"
           >
             <span className="w-6 text-accent">{o.selected && <Check className="size-6" strokeWidth={3} />}</span>
             <span>{o.label}</span>
