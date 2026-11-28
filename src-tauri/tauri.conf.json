@@ -48,6 +48,9 @@
     "macOS": {
       "minimumSystemVersion": "13.0",
       "hardenedRuntime": true,
+      "files": {
+        "Resources/Assets.car": "icons/macos/Assets.car"
+      },
       "dmg": {
         "windowSize": {
           "width": 560,

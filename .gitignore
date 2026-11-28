@@ -20,3 +20,6 @@ e2e/screenshots/
 # Built by scripts/build-ffmpeg.sh
 src-tauri/binaries/
 store/lg/*.ipk
+
+# actool also writes a flat AppIcon.icns next to Assets.car; the app uses icons/icon.icns instead.
+src-tauri/icons/macos/AppIcon.icns
