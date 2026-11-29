@@ -1,22 +1,30 @@
 import clsx from 'clsx';
-import { Info, Play } from 'lucide-react';
+import { Info, Play, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { runtime } from '../lib/format';
 import type { TitleSummary } from '../lib/types';
 import { img } from './api';
+import { SearchPanel } from './Search';
 import { BackdropCard, Button, Img, Monkey, PosterCard, Row } from './ui';
 
-export type Tab = 'home' | 'movies' | 'shows';
+export type Tab = 'home' | 'movies' | 'shows' | 'search';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'movies', label: 'Movies' },
   { id: 'shows', label: 'TV Shows' },
+  { id: 'search', label: 'Search' },
 ];
 
 /** A tab with nothing in it isn't shown (a library of only films has no TV Shows tab). */
 function kindOf(tab: Tab) {
   return tab === 'movies' ? 'movie' : 'series';
+}
+
+function tabShown(tab: Tab, titles: TitleSummary[]) {
+  if (tab === 'home') return true;
+  if (tab === 'search') return titles.length > 0;
+  return titles.some((x) => x.kind === kindOf(tab));
 }
 
 function inProgress(t: TitleSummary) {
@@ -49,12 +57,14 @@ export function HomeScreen({
   onPlay: (t: TitleSummary) => void;
   onAbout: () => void;
 }) {
+  // Kept here so the search is still there after opening a result and coming back.
+  const [query, setQuery] = useState('');
   return (
     <div data-scroll-y className="relative h-full overflow-y-auto no-scrollbar">
       <div data-nav-row="top" className="absolute top-0 inset-x-0 z-20 flex items-center gap-3 px-24 pt-10">
         <Monkey className="size-11 mr-5" />
         <div data-nav-group className="flex gap-2">
-          {TABS.filter((t) => t.id === 'home' || titles.some((x) => x.kind === kindOf(t.id))).map((t) => (
+          {TABS.filter((t) => tabShown(t.id, titles)).map((t) => (
             <button
               key={t.id}
               data-nav
@@ -65,9 +75,11 @@ export function HomeScreen({
                 'h-14 px-7 rounded-full text-[1.55rem] font-semibold transition-[background-color,color] duration-200',
                 tab === t.id ? 'text-ink bg-white/14' : 'text-ink-2',
                 'focus:bg-white focus:text-black',
+                t.id === 'search' && 'flex items-center gap-3',
               )}
             >
-              {t.label}
+              {t.id === 'search' && <Search className="size-6" strokeWidth={2.5} />}
+              <span>{t.label}</span>
             </button>
           ))}
         </div>
@@ -83,6 +95,8 @@ export function HomeScreen({
       </div>
       {tab === 'home' ? (
         <HomeRows titles={titles} onOpen={onOpen} onPlay={onPlay} />
+      ) : tab === 'search' ? (
+        <SearchPanel titles={titles} query={query} setQuery={setQuery} onOpen={onOpen} />
       ) : (
         <Grid titles={titles.filter((t) => t.kind === kindOf(tab))} onOpen={onOpen} tab={tab} />
       )}

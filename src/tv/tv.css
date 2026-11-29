@@ -70,6 +70,15 @@ body {
   animation: tv-fade-in 0.35s ease-out both;
 }
 
+@keyframes tv-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: tv-blink 1s steps(1) infinite;
+}
+
 @keyframes tv-spin {
   to {
     transform: rotate(360deg);
