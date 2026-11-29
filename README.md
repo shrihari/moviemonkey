@@ -157,6 +157,15 @@ One-time setup:
    ```
 
 4. To support Intel Macs as well as Apple Silicon: `rustup target add x86_64-apple-darwin`.
+5. **Update signing key.** Installed copies only accept updates signed with this key, so back up the key file and its
+   password somewhere safe (a password manager): without them, people who already have the app can't be updated.
+   `npx tauri signer generate -w ~/.tauri/movie-monkey-updater.key`, put its public key in `plugins.updater.pubkey` in
+   `src-tauri/tauri.conf.json`, and add to `src-tauri/.env`:
+
+   ```bash
+   TAURI_SIGNING_PRIVATE_KEY=/Users/<you>/.tauri/movie-monkey-updater.key
+   TAURI_SIGNING_PRIVATE_KEY_PASSWORD=<its password>
+   ```
 
 Each release: bump `version` in `src-tauri/tauri.conf.json`, then
 
@@ -165,8 +174,20 @@ npm run release:mac
 ```
 
 This builds ffmpeg for the app the first time (`npm run build:ffmpeg`, about 10 minutes, cached after that), then
-the app (universal if the Intel target is installed), signs it, and has Apple notarize both the app and the `.dmg`. It then runs the same checks Gatekeeper will on someone else's Mac, and prints the path of the `.dmg` to
-upload. Notarization usually takes a few minutes. The app needs macOS 13 or later.
+the app (universal if the Intel target is installed), signs it, and has Apple notarize both the app and the `.dmg`. It then runs the same checks Gatekeeper will on someone else's Mac. Notarization usually takes a few minutes. The app needs macOS 13 or later.
+
+Everything to upload ends up in `src-tauri/target/release-upload/`: `Movie-Monkey.dmg`, the signed update
+`Movie-Monkey.app.tar.gz` and `latest.json`. Publish all three as GitHub release `v<version>`, marked as the latest
+release: the website's download button points at `releases/latest/download/Movie-Monkey.dmg`, and installed copies
+check `releases/latest/download/latest.json` once a day (Settings → Updates).
+
+```bash
+gh release create v<version> src-tauri/target/release-upload/* --title "Movie Monkey <version>" --notes-file notes.md --latest
+```
+
+Downloads: GitHub counts every download of each file. `npm run downloads` lists them per release: `Movie-Monkey.dmg`
+is new downloads, `Movie-Monkey.app.tar.gz` is updates installed, and `latest.json` is update checks (roughly, copies
+in use times days).
 
 ## Keyboard
 

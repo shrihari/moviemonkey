@@ -266,6 +266,9 @@ pub fn run() {
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
+        // Updates come from the latest GitHub release (latest.json); see scripts/release-mac.sh.
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .register_asynchronous_uri_scheme_protocol("mm", |ctx, request, responder| {
             let images = ctx.app_handle().try_state::<AppState>().map(|s| s.images.clone());
             let uri = request.uri().to_string();

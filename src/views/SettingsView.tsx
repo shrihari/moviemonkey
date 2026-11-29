@@ -3,10 +3,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import monkey from '../assets/monkey.svg';
 import tmdbLogo from '../assets/tmdb.svg';
 import { Button, IconButton, Segmented, Switch } from '../components/ui';
-import { api } from '../lib/api';
+import { api, isTauri } from '../lib/api';
 import { bytes, plural, relative } from '../lib/format';
 import type { ShareStatus } from '../lib/types';
 import { useStore, type Theme } from '../lib/store';
+import { useUpdates } from '../lib/updates';
 
 export function SettingsView() {
   const snapshot = useStore((s) => s.snapshot);
@@ -105,6 +106,8 @@ export function SettingsView() {
         </Item>
       </Group>
 
+      <Updates />
+
       <Group title="About">
         <div className="flex items-center gap-4 px-4 py-4">
           <img src={monkey} alt="" className="size-12" />
@@ -132,6 +135,57 @@ export function SettingsView() {
         />
       </Group>
     </div>
+  );
+}
+
+function Updates() {
+  const status = useUpdates((s) => s.status);
+  const auto = useUpdates((s) => s.auto);
+  const setAuto = useUpdates((s) => s.setAuto);
+  const check = useUpdates((s) => s.check);
+  const install = useUpdates((s) => s.install);
+  const [version, setVersion] = useState<string | null>(null);
+  useEffect(() => {
+    if (isTauri) void import('@tauri-apps/api/app').then((m) => m.getVersion().then(setVersion));
+  }, []);
+  if (!isTauri) return null;
+
+  const hint =
+    status.kind === 'checking'
+      ? 'Checking…'
+      : status.kind === 'current'
+        ? 'You have the latest version.'
+        : status.kind === 'available'
+          ? `Version ${status.version} is ready to install.`
+          : status.kind === 'downloading' || status.kind === 'restarting'
+            ? `Updating to ${status.version}…`
+            : status.kind === 'error'
+              ? status.message
+              : undefined;
+  return (
+    <Group title="Updates">
+      <Item label={version ? `Movie Monkey ${version}` : 'Movie Monkey'} hint={hint}>
+        {status.kind === 'available' ? (
+          <Button size="sm" variant="primary" onClick={() => void install()}>
+            Restart to update
+          </Button>
+        ) : (
+          <Button
+            size="sm"
+            disabled={status.kind === 'checking' || status.kind === 'downloading' || status.kind === 'restarting'}
+            onClick={() => void check()}
+          >
+            Check now
+          </Button>
+        )}
+      </Item>
+      <Item
+        label="Check for updates automatically"
+        hint="Once a day. It only asks GitHub for the latest version number; nothing about you or your library is sent."
+      >
+        <Switch label="Check for updates automatically" checked={auto} onChange={setAuto} />
+      </Item>
+    </Group>
   );
 }
 

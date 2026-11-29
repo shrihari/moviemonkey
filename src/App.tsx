@@ -6,6 +6,7 @@ import { FixMatchDialog } from './components/FixMatchDialog';
 import { DropOverlay, Toasts } from './components/Overlays';
 import { Sidebar } from './components/Sidebar';
 import { Toolbar } from './components/Toolbar';
+import { UpdateCard } from './components/UpdateCard';
 import { Button, Spinner } from './components/ui';
 import { api, isTauri } from './lib/api';
 import { useStore, type Route } from './lib/store';
@@ -176,6 +177,7 @@ export default function App() {
       <ContextMenuHost />
       <DropOverlay />
       <Toasts />
+      <UpdateCard />
     </div>
   );
 }

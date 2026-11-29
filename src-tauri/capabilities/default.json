@@ -9,6 +9,8 @@
     "core:window:allow-toggle-maximize",
     "core:window:allow-set-theme",
     "opener:default",
-    "dialog:default"
+    "dialog:default",
+    "updater:default",
+    "process:allow-restart"
   ]
 }

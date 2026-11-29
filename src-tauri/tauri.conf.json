@@ -65,6 +65,13 @@
           "y": 170
         }
       }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE5NjlGNzIyRjBFMjRFQTEKUldTaFR1THdJdmRwcVpFZFFEWHBPNTNJbzE1QzFrU1o0Z2VvSFlDVHdqbmVwa0VxR1JSditIYnIK",
+      "endpoints": ["https://github.com/shrihari/moviemonkey/releases/latest/download/latest.json"]
     }
   }
 }
